@@ -89,6 +89,10 @@ for (const className of demoIconClasses) {
     assert.ok(cssClasses.has(className), "Demo references an undefined MISET class: " + className);
 }
 
+assert.ok(demo.includes(".icon-preview-all"));
+assert.ok(demo.includes("grid-template-columns: repeat(5, minmax(0, 1fr));"), "All-style previews should use five equal-width icon slots.");
+assert.ok(demo.includes(".icon-preview > .mi") && demo.includes("max-width: 100%;") && demo.includes("overflow: hidden;"), "Icon previews must constrain wide glyph or fallback text to their own slot.");
+assert.ok(explorer.includes('"icon-preview icon-preview-all"'), "All-style previews should receive their dedicated grid layout.");
 assert.ok(demo.includes('id="iconGrid"'));
 assert.ok(demo.includes('id="styleFilter"'));
 assert.ok(demo.includes('src="./assets/js/explorer.js"'));
