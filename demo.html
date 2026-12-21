@@ -405,6 +405,8 @@
         }
 
         .demo-card {
+            --mi-size: 32px;
+
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -420,10 +422,6 @@
             border-radius: 10px;
         }
 
-        .demo-card > .mi {
-            font-size: 32px;
-        }
-
         .demo-card code {
             font-size: 0.75rem;
         }
@@ -432,6 +430,27 @@
             max-width: 500px;
             color: var(--text-muted);
             font-size: 0.9rem;
+        }
+
+        .animation-toggle {
+            display: inline-flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin: 0 0 10px;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        .animation-toggle input {
+            width: 17px;
+            height: 17px;
+            margin: 3px 0 0;
+            accent-color: var(--accent-color);
+        }
+
+        .animation-toggle:focus-within {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 4px;
         }
 
         .demo-row {
@@ -1137,7 +1156,7 @@
          6. ANIMATIONS
          ========================================================== -->
 
-    <section class="section">
+    <section class="section animation-demo" id="animationDemo">
 
         <div class="section-header">
             <h2>
@@ -1149,6 +1168,16 @@
                 Built-in animation utilities with reduced-motion support.
             </p>
         </div>
+
+        <label class="animation-toggle">
+            <input type="checkbox" id="enableAnimations">
+            <span>Enable animations even when reduced motion is requested</span>
+        </label>
+
+        <p class="demo-description">
+            Animations run by default unless your system requests reduced motion.
+            The option above is an explicit override for this demo only.
+        </p>
 
         <div class="demo-flex">
 
