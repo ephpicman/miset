@@ -105,7 +105,7 @@ The explorer provides:
 - Alphabetical ascending and descending sorting.
 - Progressive rendering to avoid inserting the full catalogue into the DOM at once.
 - A selected-icon panel showing all five styles and the Unicode codepoint.
-- Copyable HTML snippets for each style.
+- Copyable HTML snippets and CSS class names for each style.
 - Keyboard-operable controls and live status announcements.
 
 The catalogue is a name/codepoint index. It does not contain SVG artwork or category metadata.
