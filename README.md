@@ -11,6 +11,7 @@
 ## Contents
 
 - `miset.css` — the library stylesheet.
+- `CHANGELOG.md` — release history.
 - `fonts/` — the five WOFF2 font files.
 - `demo.html` — interactive documentation and icon explorer.
 - `assets/js/explorer.js` — demo-only explorer behaviour.
