@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { Script } from "node:vm";
 
 const [catalogueText, stylesheet, demo, explorer] = await Promise.all([
     readFile(new URL("../data/icons.json", import.meta.url), "utf8"),
@@ -35,6 +36,10 @@ for (const className of [
     assert.ok(stylesheet.includes("." + className), "Missing CSS class: " + className);
 }
 
+const pulseFrames = stylesheet.match(/@keyframes mi-pulse\s*\{([\s\S]*?)\n\}/);
+assert.ok(pulseFrames, "The pulse animation should be defined.");
+assert.ok(pulseFrames[1].includes("scale: 1.15"), "The pulse animation should scale the icon.");
+assert.ok(!pulseFrames[1].includes("rotate:"), "The pulse animation must not rotate the icon.");
 assert.ok(stylesheet.includes("@media (prefers-reduced-motion: reduce)"));
 assert.ok(!stylesheet.includes("speak: never"), "Non-standard speak declaration should not be used.");
 assert.ok(demo.includes('id="iconGrid"'));
@@ -43,5 +48,6 @@ assert.ok(demo.includes('src="./assets/js/explorer.js"'));
 assert.ok(explorer.includes('fetch("./data/icons.json")'));
 assert.ok(explorer.includes("STYLES"));
 assert.ok(!explorer.includes("const iconList = ["), "The demo must use the generated catalogue, not a manual list.");
+new Script(explorer);
 
 console.log("MISET validation passed: " + names.length + " icon names and five font families.");
