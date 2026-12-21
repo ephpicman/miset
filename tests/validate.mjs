@@ -2,13 +2,14 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { Script } from "node:vm";
 
-const [catalogueText, stylesheet, demo, explorer, packageText, readme] = await Promise.all([
+const [catalogueText, stylesheet, demo, explorer, packageText, readme, changelog] = await Promise.all([
     readFile(new URL("../data/icons.json", import.meta.url), "utf8"),
     readFile(new URL("../miset.css", import.meta.url), "utf8"),
     readFile(new URL("../demo.html", import.meta.url), "utf8"),
     readFile(new URL("../assets/js/explorer.js", import.meta.url), "utf8"),
     readFile(new URL("../package.json", import.meta.url), "utf8"),
-    readFile(new URL("../README.md", import.meta.url), "utf8")
+    readFile(new URL("../README.md", import.meta.url), "utf8"),
+    readFile(new URL("../CHANGELOG.md", import.meta.url), "utf8")
 ]);
 
 const catalogue = JSON.parse(catalogueText);
@@ -16,6 +17,8 @@ const packageInfo = JSON.parse(packageText);
 const names = Object.keys(catalogue);
 
 assert.equal(packageInfo.version, "1.1.0", "The package version should match the current project release.");
+assert.ok(changelog.includes("## [1.1.0] - 2026-12-21"), "The changelog should document the current release.");
+assert.ok(readme.includes("CHANGELOG.md"), "The README should link to the changelog.");
 assert.match(stylesheet, /Version:\s*1\.1\.0/, "The stylesheet version should match the package version.");
 assert.match(demo, /MISET\s*·\s*Version\s*1\.1\.0/, "The demo version should match the package version.");
 assert.ok(!readme.includes("\\`"), "README code spans should use valid Markdown backticks.");
