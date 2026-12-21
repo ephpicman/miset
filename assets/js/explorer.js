@@ -129,6 +129,13 @@
             selectedName = "";
             elements.details.hidden = true;
             renderGrid();
+
+            const trigger = Array.from(elements.grid.querySelectorAll(".icon-select"))
+                .find((button) => button.dataset.iconName === name);
+
+            if (trigger) {
+                trigger.focus();
+            }
         });
 
         heading.append(titleGroup, closeButton);
@@ -173,6 +180,7 @@
         selectButton.type = "button";
         selectButton.setAttribute("aria-pressed", String(selectedName === icon.name));
         selectButton.setAttribute("aria-label", "View " + icon.name + " in all styles");
+        selectButton.dataset.iconName = icon.name;
 
         const preview = createElement("span", "icon-preview");
         const selectedStyle = elements.style.value;
@@ -191,7 +199,11 @@
         selectButton.addEventListener("click", () => showDetails(icon.name));
 
         const copyStyle = selectedStyle === "all" ? STYLES[0] : getStyle(selectedStyle);
-        const copyButton = createCopyButton(icon.name, copyStyle, "Copy " + icon.name + " HTML");
+        const copyButton = createCopyButton(
+            icon.name,
+            copyStyle,
+            "Copy " + icon.name + " HTML (" + copyStyle.label + ")"
+        );
 
         item.append(selectButton, copyButton);
         return item;
