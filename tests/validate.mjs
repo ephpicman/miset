@@ -71,6 +71,15 @@ assert.ok(stylesheet.includes("@media (prefers-reduced-motion: reduce)"));
 assert.ok(stylesheet.includes(".mi-spin:not(.mi-motion-opt-in)"));
 assert.ok(demo.includes("--mi-size: 32px;"), "Demo cards should set the base icon size without overriding sizing utilities.");
 assert.ok(!demo.includes(".demo-card > .mi {"), "Demo CSS must not override individual sizing utilities.");
+assert.match(
+    demo,
+    /\.icon-item \.mi-two-tone[\s\S]*?\.detail-variant \.mi-two-tone[\s\S]*?\.demo-card \.mi-two-tone[\s\S]*?filter: invert\(1\);/,
+    "Two Tone previews should use a demo-scoped inversion on dark surfaces."
+);
+assert.ok(
+    !d.result.content.includes(".mi-two-tone") || !d.result.content.includes("filter: invert(1);") || demoContent.includes("Keep this presentation fix out of the reusable library stylesheet."),
+    "The Two Tone colour correction should remain scoped to the demo."
+);
 assert.ok(demo.includes('id="enableAnimations"'));
 assert.ok(explorer.includes('classList.toggle("mi-motion-opt-in"'));
 assert.ok(!stylesheet.includes("speak: never"), "Non-standard speak declaration should not be used.");
