@@ -43,7 +43,7 @@ assert.ok(!pulseFrames[1].includes("rotate:"), "The pulse animation must not rot
 assert.ok(stylesheet.includes("@media (prefers-reduced-motion: reduce)"));
 assert.ok(stylesheet.includes(".mi-spin:not(.mi-motion-opt-in)"));
 assert.ok(demo.includes("--mi-size: 32px;"), "Demo cards should set the base icon size without overriding sizing utilities.");
-assert.ok(!demo.includes(".demo-card > .mi {\\n            font-size: 32px;"));
+assert.ok(!demo.includes(".demo-card > .mi {"), "Demo CSS must not override individual sizing utilities.");
 assert.ok(demo.includes('id="enableAnimations"'));
 assert.ok(explorer.includes('classList.toggle("mi-motion-opt-in"'));
 assert.ok(!stylesheet.includes("speak: never"), "Non-standard speak declaration should not be used.");
