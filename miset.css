@@ -358,7 +358,7 @@
 }
 
 .mi-pulse {
-    animation: mi-pulse 1s steps(4) infinite;
+    animation: mi-pulse 1s ease-in-out infinite;
 }
 
 .mi-bounce {
