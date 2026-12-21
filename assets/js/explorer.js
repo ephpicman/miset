@@ -183,8 +183,11 @@
         selectButton.setAttribute("aria-label", "View " + icon.name + " in all styles");
         selectButton.dataset.iconName = icon.name;
 
-        const preview = createElement("span", "icon-preview");
         const selectedStyle = elements.style.value;
+        const preview = createElement(
+            "span",
+            selectedStyle === "all" ? "icon-preview icon-preview-all" : "icon-preview"
+        );
 
         if (selectedStyle === "all") {
             STYLES.forEach((style) => preview.appendChild(createVariant(icon.name, style, true)));
