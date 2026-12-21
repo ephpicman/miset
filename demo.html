@@ -426,6 +426,21 @@
             font-size: 0.75rem;
         }
 
+        /*
+         * The bundled Two Tone font contains dark glyph layers that do not
+         * inherit the CSS text colour. Invert only its previews on this
+         * dark documentation page so the layers appear white and light grey.
+         * Keep this presentation fix out of the reusable library stylesheet.
+         */
+        .icon-item .mi-two-tone,
+        .icon-item .mi-duotone,
+        .detail-variant .mi-two-tone,
+        .detail-variant .mi-duotone,
+        .demo-card .mi-two-tone,
+        .demo-card .mi-duotone {
+            filter: invert(1);
+        }
+
         .demo-description {
             max-width: 500px;
             color: var(--text-muted);
