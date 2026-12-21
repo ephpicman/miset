@@ -553,6 +553,7 @@
    ========================================================================== */
 
 .mi[aria-hidden="true"] {
+    user-select: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -616,10 +617,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     width: 2em;
     height: 2em;
-
     border-radius: 0.25em;
 }
 
@@ -628,16 +627,4 @@
 .mi-bg-success.mi-bg-circle,
 .mi-bg-danger.mi-bg-circle {
     border-radius: 50%;
-}
-
-/* Keep icon backgrounds consistently sized across all variants. */
-.mi-bg-primary,
-.mi-bg-success,
-.mi-bg-danger {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2em;
-    height: 2em;
-    border-radius: 0.25em;
 }
