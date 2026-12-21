@@ -10,7 +10,7 @@
         content="Material Icon Set (MISET) documentation, icon explorer and interactive CSS feature demonstrations."
     >
 
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#f8fafc">
 
     <title>Material Icon Set (MISET) | Documentation & Demo</title>
 
@@ -22,19 +22,19 @@
            ============================================================== */
 
         :root {
-            color-scheme: dark;
+            color-scheme: light;
 
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --surface-bg: #0b1220;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --surface-bg: #f1f5f9;
 
-            --text-color: #f8fafc;
-            --text-muted: #94a3b8;
+            --text-color: #0f172a;
+            --text-muted: #64748b;
 
             --accent-color: #38bdf8;
             --accent-hover: #7dd3fc;
 
-            --border-color: #334155;
+            --border-color: #e2e8f0;
 
             --success-color: #4ade80;
             --danger-color: #fb7185;
@@ -54,7 +54,7 @@
         }
 
         html {
-            scroll-behaviour: smooth;
+            scroll-behavior: smooth;
         }
 
         body {
@@ -101,7 +101,7 @@
 
             border-radius: 5px;
 
-            color: #f9a8d4;
+            color: #be185d;
             background: var(--surface-bg);
 
             font-family: "SFMono-Regular", Consolas, monospace;
@@ -405,6 +405,8 @@
         }
 
         .demo-card {
+            --mi-size: 32px;
+
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -420,10 +422,6 @@
             border-radius: 10px;
         }
 
-        .demo-card > .mi {
-            font-size: 32px;
-        }
-
         .demo-card code {
             font-size: 0.75rem;
         }
@@ -432,6 +430,27 @@
             max-width: 500px;
             color: var(--text-muted);
             font-size: 0.9rem;
+        }
+
+        .animation-toggle {
+            display: inline-flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin: 0 0 10px;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        .animation-toggle input {
+            width: 17px;
+            height: 17px;
+            margin: 3px 0 0;
+            accent-color: var(--accent-color);
+        }
+
+        .animation-toggle:focus-within {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 4px;
         }
 
         .demo-row {
@@ -561,7 +580,7 @@
             *,
             *::before,
             *::after {
-                scroll-behaviour: auto !important;
+                scroll-behavior: auto !important;
                 transition-duration: 0.01ms !important;
             }
 
@@ -569,6 +588,290 @@
                 transform: none;
             }
         }
+    
+
+        /* ==============================================================
+           ICON EXPLORER CONTROLS & DETAILS
+           ============================================================== */
+
+        .explorer-toolbar {
+            display: grid;
+            grid-template-columns: minmax(240px, 1fr) minmax(160px, 220px) minmax(140px, 180px);
+            align-items: end;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .explorer-toolbar .search-container {
+            margin: 0;
+        }
+
+        .filter-field {
+            display: grid;
+            gap: 6px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .filter-field select {
+            width: 100%;
+            min-height: 48px;
+            padding: 10px 12px;
+            color: var(--text-color);
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+            font: inherit;
+        }
+
+        .filter-field select:focus-visible,
+        .search-clear:focus-visible,
+        .icon-select:focus-visible,
+        .icon-copy:focus-visible,
+        .load-more:focus-visible,
+        .detail-copy:focus-visible,
+        .details-close:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 3px;
+        }
+
+        .icon-item {
+            min-width: 0;
+            padding: 12px 8px 10px;
+        }
+
+        .icon-select {
+            display: flex;
+            width: 100%;
+            min-height: 100px;
+            flex: 1;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 8px 4px;
+            color: inherit;
+            background: transparent;
+            border: 0;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .icon-preview {
+            display: flex;
+            width: 100%;
+            min-width: 0;
+            min-height: 38px;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .icon-preview > .mi {
+            display: block;
+            width: 1em;
+            max-width: 100%;
+            flex: 0 0 1em;
+            overflow: hidden;
+            font-size: 32px;
+            text-align: center;
+        }
+
+        .icon-preview-all {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 2px;
+        }
+
+        .icon-variant {
+            display: inline-flex;
+            width: 100%;
+            min-width: 0;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .icon-variant .mi {
+            display: block;
+            max-width: 100%;
+            overflow: hidden;
+            font-size: 27px;
+            text-align: center;
+        }
+
+        .icon-variant-compact .mi {
+            font-size: 18px;
+        }
+
+        .icon-variant-compact .variant-label {
+            width: 100%;
+            overflow-wrap: anywhere;
+            text-align: center;
+        }
+
+        .variant-label {
+            color: var(--text-muted);
+            font-size: 9px;
+            line-height: 1.1;
+        }
+
+        .icon-item .name {
+            overflow-wrap: anywhere;
+        }
+
+        .icon-item.selected {
+            border-color: var(--accent-color);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .icon-copy {
+            opacity: 1;
+        }
+
+        .load-more-wrap {
+            display: flex;
+            justify-content: center;
+            margin-top: 22px;
+        }
+
+        .load-more[hidden],
+        .search-clear[hidden],
+        .icon-details[hidden] {
+            display: none;
+        }
+
+        .icon-details {
+            display: grid;
+            gap: 18px;
+            margin-top: 28px;
+            padding: 20px;
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        .details-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .details-heading h3 {
+            margin: 0 0 5px;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        .details-codepoint {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .details-close,
+        .detail-copy {
+            min-height: 36px;
+            padding: 7px 11px;
+            color: var(--text-color);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .details-variants {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .detail-variant {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 8px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+            text-align: center;
+        }
+
+        .detail-variant > .mi {
+            font-size: 38px;
+        }
+
+        .detail-variant strong {
+            font-size: 0.85rem;
+        }
+
+        .detail-class {
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            font-size: 0.7rem;
+        }
+
+        .detail-copy {
+            width: 100%;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 760px) {
+            .explorer-toolbar {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .explorer-toolbar .search-container {
+                grid-column: 1 / -1;
+            }
+
+            .details-variants {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .explorer-toolbar {
+                grid-template-columns: 1fr;
+            }
+
+            .explorer-toolbar .search-container {
+                grid-column: auto;
+            }
+
+            .icon-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .icon-preview {
+                gap: 2px;
+            }
+
+            .icon-variant-compact .mi {
+                font-size: 16px;
+            }
+
+            .icon-details {
+                padding: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .icon-item,
+            .icon-copy,
+            .search-clear {
+                transition: none;
+            }
+        }
+
     </style>
 </head>
 
@@ -593,7 +896,7 @@
         </p>
 
         <span class="version">
-            MISET · Version 1.0.0 · By EphpicMan
+            MISET · Version 1.1.0 · By EphpicMan
         </span>
 
     </header>
@@ -604,69 +907,63 @@
          ========================================================== -->
 
     <section class="section" id="icon-explorer">
-
         <div class="section-header">
-            <h2>
-                <span class="section-number">01.</span>
-                Icon Explorer
-            </h2>
-
-            <p>
-                Explore available icons, search by name and copy their HTML markup.
-            </p>
+            <h2><span class="section-number">01.</span> Icon Explorer</h2>
+            <p>Browse the complete icon catalogue, preview every font style and copy ready-to-use markup.</p>
         </div>
 
-        <div class="search-container">
-
-            <div class="search-field">
-
-                <span
-                    class="mi mi-regular"
-                    aria-hidden="true"
-                >search</span>
-
-                <input
-                    type="search"
-                    id="iconSearch"
-                    placeholder="Search icons (e.g. home, settings)..."
-                    autocomplete="off"
-                    spellcheck="false"
-                    aria-label="Search icons"
-                    aria-controls="iconGrid"
-                >
-
+        <div class="explorer-toolbar">
+            <div class="search-container">
+                <div class="search-field">
+                    <span class="mi mi-regular" aria-hidden="true">search</span>
+                    <input
+                        type="search"
+                        id="iconSearch"
+                        placeholder="Search 2,276 icons (e.g. home, settings)..."
+                        autocomplete="off"
+                        spellcheck="false"
+                        aria-label="Search icons"
+                        aria-controls="iconGrid"
+                    >
+                </div>
+                <button type="button" class="search-clear" id="clearSearch" aria-label="Clear search" title="Clear search" hidden>
+                    <span class="mi mi-regular" aria-hidden="true">close</span>
+                </button>
             </div>
 
-            <button
-                type="button"
-                class="search-clear"
-                id="clearSearch"
-                aria-label="Clear search"
-                title="Clear search"
-            >
-                <span class="mi mi-regular" aria-hidden="true">close</span>
-            </button>
+            <label class="filter-field">
+                <span>Preview style</span>
+                <select id="styleFilter">
+                    <option value="all">All five styles</option>
+                    <option value="regular">Regular</option>
+                    <option value="outlined">Outlined</option>
+                    <option value="round">Round</option>
+                    <option value="sharp">Sharp</option>
+                    <option value="two-tone">Two Tone</option>
+                </select>
+            </label>
 
+            <label class="filter-field">
+                <span>Sort</span>
+                <select id="sortOrder">
+                    <option value="asc">Name: A to Z</option>
+                    <option value="desc">Name: Z to A</option>
+                </select>
+            </label>
         </div>
 
         <div class="search-meta">
-
-            <span id="iconCount" aria-live="polite">
-                Loading icons...
-            </span>
-
-            <span>
-                Click the copy icon to copy HTML.
-            </span>
-
+            <span id="iconCount" role="status" aria-live="polite">Loading icon catalogue...</span>
+            <span>Select an icon to compare all five styles.</span>
         </div>
 
-        <div
-            class="icon-grid"
-            id="iconGrid"
-            aria-label="Icon collection"
-        ></div>
+        <div class="icon-grid" id="iconGrid" aria-label="Icon collection"></div>
 
+        <div class="load-more-wrap">
+            <button type="button" class="demo-button load-more" id="loadMore">Load more icons</button>
+        </div>
+
+        <section class="icon-details" id="iconDetails" aria-label="Selected icon style comparison" aria-live="polite" hidden></section>
     </section>
 
 
@@ -884,7 +1181,7 @@
          6. ANIMATIONS
          ========================================================== -->
 
-    <section class="section">
+    <section class="section animation-demo" id="animationDemo">
 
         <div class="section-header">
             <h2>
@@ -896,6 +1193,16 @@
                 Built-in animation utilities with reduced-motion support.
             </p>
         </div>
+
+        <label class="animation-toggle">
+            <input type="checkbox" id="enableAnimations">
+            <span>Enable animations even when reduced motion is requested</span>
+        </label>
+
+        <p class="demo-description">
+            Animations run by default unless your system requests reduced motion.
+            The option above is an explicit override for this demo only.
+        </p>
 
         <div class="demo-flex">
 
@@ -1200,11 +1507,11 @@
         <div class="section-header">
             <h2>
                 <span class="section-number">11.</span>
-                Interactive Examples
+                Button Integration
             </h2>
 
             <p>
-                Use MISET icons inside common interface components.
+                Examples of MISET icons used inside common interface buttons.
             </p>
         </div>
 
@@ -1250,289 +1557,7 @@
 </div>
 
 
-<!-- ==============================================================
-     ICON EXPLORER JAVASCRIPT
-     ============================================================== -->
-
-<script>
-    "use strict";
-
-    /**
-     * MISET Icon Explorer
-     *
-     * This is a demonstration list, not a complete font glyph index.
-     * Add or remove icon names as required.
-     */
-
-    const iconList = [
-        "home",
-        "settings",
-        "search",
-        "menu",
-        "close",
-        "arrow_right",
-        "arrow_left",
-        "arrow_forward",
-        "arrow_back",
-        "arrow_upward",
-        "arrow_downward",
-        "person",
-        "people",
-        "notifications",
-        "shopping_cart",
-        "email",
-        "lock",
-        "cloud",
-        "delete",
-        "add",
-        "remove",
-        "edit",
-        "visibility",
-        "visibility_off",
-        "info",
-        "help",
-        "warning",
-        "error",
-        "check",
-        "check_circle",
-        "cancel",
-        "info_outline",
-        "sync",
-        "refresh",
-        "send",
-        "download",
-        "upload",
-        "favorite",
-        "star",
-        "share",
-        "more_vert",
-        "more_horiz",
-        "dashboard",
-        "calendar_today",
-        "access_time",
-        "account_circle",
-        "language",
-        "shopping_bag",
-        "payment",
-        "credit_card",
-        "home_work",
-        "work",
-        "description",
-        "folder",
-        "image",
-        "camera_alt",
-        "photo",
-        "videocam",
-        "play_arrow",
-        "pause",
-        "stop",
-        "volume_up",
-        "volume_off",
-        "wifi",
-        "bluetooth",
-        "battery_full",
-        "light_mode",
-        "dark_mode",
-        "print",
-        "code",
-        "terminal",
-        "bug_report",
-        "security",
-        "verified",
-        "rocket_launch",
-        "build",
-        "extension",
-        "widgets"
-    ];
-
-
-    /**
-     * DOM elements.
-     */
-
-    const grid = document.getElementById("iconGrid");
-    const searchInput = document.getElementById("iconSearch");
-    const clearButton = document.getElementById("clearSearch");
-    const iconCount = document.getElementById("iconCount");
-
-
-    /**
-     * Remove duplicate icon names.
-     */
-
-    const uniqueIcons = [...new Set(iconList)];
-
-
-    /**
-     * Create an icon element.
-     *
-     * @param {string} name
-     * @returns {HTMLElement}
-     */
-
-    function createIcon(name) {
-        const icon = document.createElement("span");
-
-        icon.className = "mi mi-regular";
-        icon.textContent = name;
-        icon.setAttribute("aria-hidden", "true");
-
-        return icon;
-    }
-
-
-    /**
-     * Create an icon explorer item.
-     *
-     * @param {string} name
-     * @returns {HTMLElement}
-     */
-
-    function createIconItem(name) {
-        const item = document.createElement("div");
-        const icon = createIcon(name);
-
-        const nameLabel = document.createElement("span");
-        nameLabel.className = "name";
-        nameLabel.textContent = name;
-
-        const copyButton = document.createElement("button");
-
-        copyButton.type = "button";
-        copyButton.className = "icon-copy";
-        copyButton.title = `Copy ${name} HTML`;
-        copyButton.setAttribute("aria-label", `Copy ${name} HTML`);
-
-        const copyIcon = createIcon("content_copy");
-        copyButton.appendChild(copyIcon);
-
-        copyButton.addEventListener("click", () => {
-            copyIconMarkup(name);
-        });
-
-        item.className = "icon-item";
-
-        item.append(
-            icon,
-            nameLabel,
-            copyButton
-        );
-
-        return item;
-    }
-
-
-    /**
-     * Render an empty search state.
-     */
-
-    function renderEmptyState() {
-        const emptyState = document.createElement("div");
-
-        emptyState.className = "empty-state";
-
-        const icon = createIcon("search_off");
-
-        const message = document.createElement("p");
-
-        message.textContent = "No matching icons found.";
-
-        emptyState.append(icon, message);
-
-        grid.appendChild(emptyState);
-    }
-
-
-    /**
-     * Render the icon collection.
-     *
-     * @param {string} filter
-     */
-
-    function renderIcons(filter = "") {
-        const query = filter.trim().toLowerCase();
-
-        const filteredIcons = uniqueIcons.filter((name) =>
-            name.toLowerCase().includes(query)
-        );
-
-        const fragment = document.createDocumentFragment();
-
-        grid.replaceChildren();
-
-        if (filteredIcons.length === 0) {
-            renderEmptyState();
-        } else {
-            filteredIcons.forEach((name) => {
-                fragment.appendChild(createIconItem(name));
-            });
-
-            grid.appendChild(fragment);
-        }
-
-        iconCount.textContent =
-            `${filteredIcons.length} of ${uniqueIcons.length} icons`;
-
-        clearButton.hidden = query.length === 0;
-    }
-
-
-    /**
-     * Copy icon HTML markup.
-     *
-     * @param {string} name
-     */
-
-    async function copyIconMarkup(name) {
-        const markup =
-            `<span class="mi mi-regular" aria-hidden="true">${name}</span>`;
-
-        if (!navigator.clipboard?.writeText) {
-            iconCount.textContent =
-                "Clipboard access is unavailable in this browser.";
-
-            return;
-        }
-
-        try {
-            await navigator.clipboard.writeText(markup);
-
-            iconCount.textContent = `Copied: ${name}`;
-
-        } catch (error) {
-            iconCount.textContent = "Unable to copy icon markup.";
-        }
-    }
-
-
-    /**
-     * Search event.
-     */
-
-    searchInput.addEventListener("input", (event) => {
-        renderIcons(event.target.value);
-    });
-
-
-    /**
-     * Clear search.
-     */
-
-    clearButton.addEventListener("click", () => {
-        searchInput.value = "";
-        searchInput.focus();
-
-        renderIcons();
-    });
-
-
-    /**
-     * Initialisation.
-     */
-
-    renderIcons();
-
-</script>
+<script src="./assets/js/explorer.js" defer></script>
 
 </body>
 </html>

@@ -6,7 +6,7 @@
  * Based on Google Material Icons
  * Font files: Static / Non-variable
  *
- * Version: 1.0.0
+ * Version: 1.1.0
  */
 
 /* ==========================================================================
@@ -98,8 +98,6 @@
 
     box-sizing: border-box;
     vertical-align: middle;
-
-    speak: never;
 }
 
 
@@ -289,12 +287,13 @@
 }
 
 @keyframes mi-pulse {
-    from {
-        rotate: 0turn;
+    0%,
+    100% {
+        scale: 1;
     }
 
-    to {
-        rotate: 1turn;
+    50% {
+        scale: 1.15;
     }
 }
 
@@ -350,8 +349,16 @@
     animation: mi-spin 2s linear infinite;
 }
 
+.mi-spin-reverse {
+    animation-direction: reverse;
+}
+
+.mi-animation-paused {
+    animation-play-state: paused;
+}
+
 .mi-pulse {
-    animation: mi-pulse 1s steps(4) infinite;
+    animation: mi-pulse 1s ease-in-out infinite;
 }
 
 .mi-bounce {
@@ -545,17 +552,19 @@
    16. ACCESSIBILITY
    ========================================================================== */
 
+/* .mi-motion-opt-in is reserved for explicit demo-level user opt-in. */
+
 .mi[aria-hidden="true"] {
-    speak: never;
+    user-select: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .mi-spin,
-    .mi-pulse,
-    .mi-bounce,
-    .mi-fade,
-    .mi-shake,
-    .mi-beat {
+    .mi-spin:not(.mi-motion-opt-in),
+    .mi-pulse:not(.mi-motion-opt-in),
+    .mi-bounce:not(.mi-motion-opt-in),
+    .mi-fade:not(.mi-motion-opt-in),
+    .mi-shake:not(.mi-motion-opt-in),
+    .mi-beat:not(.mi-motion-opt-in) {
         animation: none !important;
     }
 }
@@ -610,10 +619,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     width: 2em;
     height: 2em;
-
     border-radius: 0.25em;
 }
 
