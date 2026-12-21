@@ -1,0 +1,625 @@
+
+/*!
+ * Material Icon Set (MISET)
+ * By Sina Kuhestani (EphpicMan)
+ *
+ * Based on Google Material Icons
+ * Font files: Static / Non-variable
+ *
+ * Version: 1.0.0
+ */
+
+/* ==========================================================================
+   1. FONT FACE
+   ========================================================================== */
+
+@font-face {
+    font-family: "MISET";
+    src: url("./fonts/regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "MISET Outlined";
+    src: url("./fonts/outlined.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "MISET Round";
+    src: url("./fonts/round.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "MISET Sharp";
+    src: url("./fonts/sharp.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "MISET Two Tone";
+    src: url("./fonts/twotone.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+
+/* ==========================================================================
+   2. CSS CUSTOM PROPERTIES
+   ========================================================================== */
+
+:root {
+    --mi-size: 1.5rem;
+    --mi-color: currentColor;
+    --mi-transition-duration: 200ms;
+    --mi-stack-size: 2em;
+}
+
+
+/* ==========================================================================
+   3. BASE ICON
+   ========================================================================== */
+
+.mi {
+    display: inline-block;
+
+    font-family: "MISET", sans-serif;
+    font-size: var(--mi-size);
+    font-style: normal;
+    font-weight: 400;
+    font-variant: normal;
+    font-feature-settings: "liga";
+    font-variant-ligatures: common-ligatures;
+
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    text-rendering: optimizeLegibility;
+
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+
+    color: var(--mi-color);
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    box-sizing: border-box;
+    vertical-align: middle;
+
+    speak: never;
+}
+
+
+/* ==========================================================================
+   4. ICON STYLES
+   ========================================================================== */
+
+.mi-regular {
+    font-family: "MISET", sans-serif;
+}
+
+.mi-outlined {
+    font-family: "MISET Outlined", sans-serif;
+}
+
+.mi-round {
+    font-family: "MISET Round", sans-serif;
+}
+
+.mi-sharp {
+    font-family: "MISET Sharp", sans-serif;
+}
+
+.mi-two-tone,
+.mi-duotone {
+    font-family: "MISET Two Tone", sans-serif;
+}
+
+
+/* ==========================================================================
+   5. DISPLAY UTILITIES
+   ========================================================================== */
+
+.mi-inline {
+    display: inline;
+}
+
+.mi-inline-block {
+    display: inline-block;
+}
+
+.mi-block {
+    display: block;
+}
+
+.mi-flex {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mi-hidden {
+    display: none;
+}
+
+.mi-fw {
+    width: 1.25em;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+
+/* ==========================================================================
+   6. VERTICAL ALIGNMENT
+   ========================================================================== */
+
+.mi-align-baseline {
+    vertical-align: baseline;
+}
+
+.mi-align-top {
+    vertical-align: top;
+}
+
+.mi-align-middle {
+    vertical-align: middle;
+}
+
+.mi-align-bottom {
+    vertical-align: bottom;
+}
+
+.mi-align-text-top {
+    vertical-align: text-top;
+}
+
+.mi-align-text-bottom {
+    vertical-align: text-bottom;
+}
+
+
+/* ==========================================================================
+   7. SIZING
+   ========================================================================== */
+
+.mi-xs {
+    font-size: 0.75em;
+}
+
+.mi-sm {
+    font-size: 0.875em;
+}
+
+.mi-md {
+    font-size: 1em;
+}
+
+.mi-lg {
+    font-size: 1.25em;
+}
+
+.mi-xl {
+    font-size: 1.5em;
+}
+
+.mi-2x {
+    font-size: 2em;
+}
+
+.mi-3x {
+    font-size: 3em;
+}
+
+.mi-4x {
+    font-size: 4em;
+}
+
+.mi-5x {
+    font-size: 5em;
+}
+
+.mi-6x {
+    font-size: 6em;
+}
+
+.mi-8x {
+    font-size: 8em;
+}
+
+.mi-10x {
+    font-size: 10em;
+}
+
+
+/* ==========================================================================
+   8. ROTATION & FLIPPING
+   Uses individual transform properties to allow composition.
+   ========================================================================== */
+
+.mi-rotate-90 {
+    rotate: 90deg;
+}
+
+.mi-rotate-180 {
+    rotate: 180deg;
+}
+
+.mi-rotate-270 {
+    rotate: 270deg;
+}
+
+.mi-flip-horizontal {
+    scale: -1 1;
+}
+
+.mi-flip-vertical {
+    scale: 1 -1;
+}
+
+.mi-flip-both {
+    scale: -1 -1;
+}
+
+
+/* ==========================================================================
+   9. ANIMATIONS
+   ========================================================================== */
+
+@keyframes mi-spin {
+    from {
+        rotate: 0turn;
+    }
+
+    to {
+        rotate: 1turn;
+    }
+}
+
+@keyframes mi-pulse {
+    from {
+        rotate: 0turn;
+    }
+
+    to {
+        rotate: 1turn;
+    }
+}
+
+@keyframes mi-bounce {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -0.25em;
+    }
+}
+
+@keyframes mi-fade {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+@keyframes mi-shake {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    25% {
+        translate: -0.15em 0;
+    }
+
+    75% {
+        translate: 0.15em 0;
+    }
+}
+
+@keyframes mi-beat {
+    0%,
+    100% {
+        scale: 1;
+    }
+
+    50% {
+        scale: 1.2;
+    }
+}
+
+.mi-spin {
+    animation: mi-spin 2s linear infinite;
+}
+
+.mi-pulse {
+    animation: mi-pulse 1s steps(4) infinite;
+}
+
+.mi-bounce {
+    animation: mi-bounce 1s ease-in-out infinite;
+}
+
+.mi-fade {
+    animation: mi-fade 1.5s ease-in-out infinite;
+}
+
+.mi-shake {
+    animation: mi-shake 500ms ease-in-out infinite;
+}
+
+.mi-beat {
+    animation: mi-beat 1s ease-in-out infinite;
+}
+
+
+/* ==========================================================================
+   10. ANIMATION SPEED
+   ========================================================================== */
+
+.mi-spin-slow,
+.mi-pulse-slow {
+    animation-duration: 3s;
+}
+
+.mi-spin-fast,
+.mi-pulse-fast {
+    animation-duration: 750ms;
+}
+
+
+/* ==========================================================================
+   11. COLOURS
+   ========================================================================== */
+
+.mi-primary {
+    color: var(--mi-primary, #2271b1);
+}
+
+.mi-secondary {
+    color: var(--mi-secondary, #646970);
+}
+
+.mi-success {
+    color: var(--mi-success, #00a32a);
+}
+
+.mi-danger {
+    color: var(--mi-danger, #d63638);
+}
+
+.mi-warning {
+    color: var(--mi-warning, #dba617);
+}
+
+.mi-info {
+    color: var(--mi-info, #72aee6);
+}
+
+.mi-muted {
+    color: var(--mi-muted, #8c8f94);
+}
+
+.mi-white {
+    color: #fff;
+}
+
+.mi-black {
+    color: #000;
+}
+
+
+/* ==========================================================================
+   12. BACKGROUND
+   ========================================================================== */
+
+.mi-bg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 2em;
+    height: 2em;
+
+    border-radius: 0.25em;
+    background-color: var(--mi-bg, #f0f0f1);
+}
+
+.mi-bg-circle {
+    border-radius: 50%;
+}
+
+.mi-bg-primary {
+    color: #fff;
+    background-color: var(--mi-primary, #2271b1);
+}
+
+.mi-bg-success {
+    color: #fff;
+    background-color: var(--mi-success, #00a32a);
+}
+
+.mi-bg-danger {
+    color: #fff;
+    background-color: var(--mi-danger, #d63638);
+}
+
+
+/* ==========================================================================
+   13. BORDER
+   ========================================================================== */
+
+.mi-border {
+    border: 1px solid currentColor;
+    border-radius: 0.25em;
+    padding: 0.2em;
+}
+
+.mi-border-circle {
+    border-radius: 50%;
+}
+
+
+/* ==========================================================================
+   14. ICON STACKING
+   ========================================================================== */
+
+.mi-stack {
+    display: inline-block;
+    position: relative;
+
+    width: var(--mi-stack-size);
+    height: var(--mi-stack-size);
+
+    line-height: var(--mi-stack-size);
+    vertical-align: middle;
+}
+
+.mi-stack .mi {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    font-size: inherit;
+    line-height: inherit;
+    text-align: center;
+}
+
+.mi-stack-1x {
+    font-size: 1em;
+}
+
+.mi-stack-2x {
+    font-size: 2em;
+}
+
+
+/* ==========================================================================
+   15. ICON LISTS
+   ========================================================================== */
+
+.mi-ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.mi-ul > li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5em;
+    margin-bottom: 0.5em;
+}
+
+.mi-ul > li > .mi {
+    flex-shrink: 0;
+}
+
+
+/* ==========================================================================
+   16. ACCESSIBILITY
+   ========================================================================== */
+
+.mi[aria-hidden="true"] {
+    speak: never;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mi-spin,
+    .mi-pulse,
+    .mi-bounce,
+    .mi-fade,
+    .mi-shake,
+    .mi-beat {
+        animation: none !important;
+    }
+}
+
+
+/* ==========================================================================
+   17. INTERACTION
+   ========================================================================== */
+
+.mi-clickable {
+    cursor: pointer;
+    transition:
+        color var(--mi-transition-duration) ease,
+        opacity var(--mi-transition-duration) ease;
+}
+
+.mi-clickable:hover {
+    opacity: 0.75;
+}
+
+.mi-clickable:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================================================
+   18. BOX SIZING
+   ========================================================================== */
+
+.mi,
+.mi *,
+.mi-stack,
+.mi-stack * {
+    box-sizing: border-box;
+}
+
+.mi-stack .mi.mi-stack-1x {
+    font-size: 1em;
+}
+
+.mi-stack .mi.mi-stack-2x {
+    font-size: 2em;
+}
+
+
+
+/* Background variants */
+.mi-bg-primary,
+.mi-bg-success,
+.mi-bg-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 2em;
+    height: 2em;
+
+    border-radius: 0.25em;
+}
+
+/* Circular background variants */
+.mi-bg-primary.mi-bg-circle,
+.mi-bg-success.mi-bg-circle,
+.mi-bg-danger.mi-bg-circle {
+    border-radius: 50%;
+}

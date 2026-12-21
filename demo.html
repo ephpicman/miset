@@ -1,0 +1,1538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta
+        name="description"
+        content="Material Icon Set (MISET) documentation, icon explorer and interactive CSS feature demonstrations."
+    >
+
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Material Icon Set (MISET) | Documentation & Demo</title>
+
+    <link rel="stylesheet" href="./miset.css">
+
+    <style>
+        /* ==============================================================
+           1. THEME
+           ============================================================== */
+
+        :root {
+            color-scheme: dark;
+
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --surface-bg: #0b1220;
+
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+
+            --accent-color: #38bdf8;
+            --accent-hover: #7dd3fc;
+
+            --border-color: #334155;
+
+            --success-color: #4ade80;
+            --danger-color: #fb7185;
+
+            --radius: 12px;
+            --transition: 200ms ease;
+        }
+
+        /* ==============================================================
+           2. RESET & BASE
+           ============================================================== */
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behaviour: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+
+            font-family:
+                Inter,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            font-size: 15px;
+            line-height: 1.6;
+
+            color: var(--text-color);
+            background: var(--bg-color);
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--accent-hover);
+        }
+
+        code {
+            display: inline-block;
+
+            padding: 3px 7px;
+
+            border-radius: 5px;
+
+            color: #f9a8d4;
+            background: var(--surface-bg);
+
+            font-family: "SFMono-Regular", Consolas, monospace;
+            font-size: 0.85em;
+            overflow-wrap: anywhere;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin-inline: auto;
+        }
+
+        /* ==============================================================
+           3. HEADER
+           ============================================================== */
+
+        .site-header {
+            margin-bottom: 48px;
+            text-align: center;
+        }
+
+        .site-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+
+            margin-bottom: 12px;
+        }
+
+        .site-logo .mi {
+            color: var(--accent-color);
+            font-size: 42px;
+        }
+
+        .site-header h1 {
+            margin: 0;
+
+            color: var(--accent-color);
+
+            font-size: clamp(2rem, 5vw, 2.75rem);
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .site-header p {
+            max-width: 650px;
+            margin: 14px auto 0;
+
+            color: var(--text-muted);
+        }
+
+        .version {
+            display: inline-block;
+
+            margin-top: 16px;
+            padding: 4px 12px;
+
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        /* ==============================================================
+           4. SECTIONS
+           ============================================================== */
+
+        .section {
+            margin-bottom: 30px;
+            padding: 28px;
+
+            background: var(--card-bg);
+
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+        }
+
+        .section-header {
+            margin-bottom: 24px;
+        }
+
+        .section-header h2 {
+            margin: 0 0 8px;
+            padding-bottom: 12px;
+
+            color: var(--accent-color);
+
+            font-size: 1.35rem;
+
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-header p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .section-number {
+            margin-right: 6px;
+            opacity: 0.7;
+        }
+
+        /* ==============================================================
+           5. SEARCH
+           ============================================================== */
+
+        .search-container {
+            display: flex;
+            gap: 12px;
+
+            margin-bottom: 20px;
+        }
+
+        .search-field {
+            position: relative;
+            flex: 1;
+        }
+
+        .search-field > .mi {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+
+            color: var(--text-muted);
+
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        #iconSearch {
+            width: 100%;
+            min-height: 48px;
+
+            padding: 12px 15px 12px 45px;
+
+            color: var(--text-color);
+            background: var(--surface-bg);
+
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+
+            outline: none;
+
+            transition: border-color var(--transition);
+        }
+
+        #iconSearch:focus {
+            border-color: var(--accent-color);
+        }
+
+        #iconSearch::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-clear {
+            min-width: 48px;
+            padding: 10px;
+
+            color: var(--text-muted);
+            background: var(--surface-bg);
+
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+
+            transition: var(--transition);
+        }
+
+        .search-clear:hover {
+            color: var(--text-color);
+            border-color: var(--accent-color);
+        }
+
+        .search-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+
+            margin-bottom: 16px;
+
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ==============================================================
+           6. ICON EXPLORER
+           ============================================================== */
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fill,
+                minmax(125px, 1fr)
+            );
+
+            gap: 12px;
+        }
+
+        .icon-item {
+            position: relative;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            min-height: 125px;
+            padding: 16px 10px 12px;
+
+            background: rgba(255, 255, 255, 0.02);
+
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+
+            text-align: center;
+
+            transition:
+                background var(--transition),
+                border-color var(--transition),
+                transform var(--transition);
+        }
+
+        .icon-item:hover {
+            background: rgba(56, 189, 248, 0.08);
+            border-color: var(--accent-color);
+
+            transform: translateY(-3px);
+        }
+
+        .icon-item > .mi {
+            margin-bottom: 12px;
+            color: var(--text-color);
+            font-size: 32px;
+        }
+
+        .icon-item .name {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            overflow-wrap: anywhere;
+        }
+
+        .icon-copy {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 28px;
+            height: 28px;
+
+            color: var(--text-muted);
+            background: transparent;
+
+            border: 0;
+            border-radius: 6px;
+
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .icon-item:hover .icon-copy,
+        .icon-copy:focus-visible {
+            opacity: 1;
+        }
+
+        .icon-copy:hover {
+            color: var(--accent-color);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+
+            padding: 45px 20px;
+
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .empty-state .mi {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 36px;
+        }
+
+        /* ==============================================================
+           7. DEMO COMPONENTS
+           ============================================================== */
+
+        .demo-flex {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .demo-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+
+            min-width: 115px;
+            min-height: 115px;
+            padding: 18px;
+
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+        }
+
+        .demo-card > .mi {
+            font-size: 32px;
+        }
+
+        .demo-card code {
+            font-size: 0.75rem;
+        }
+
+        .demo-description {
+            max-width: 500px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .demo-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+
+            padding: 18px;
+
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+        }
+
+        /* ==============================================================
+           8. STACKING
+           ============================================================== */
+
+        .stack-demo {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .stack-preview {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+
+            min-width: 120px;
+        }
+
+        .stack-preview .mi-stack {
+            font-size: 32px;
+        }
+
+        .stack-preview code {
+            font-size: 0.75rem;
+        }
+
+        /* ==============================================================
+           9. INTERACTION
+           ============================================================== */
+
+        .demo-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            min-height: 42px;
+            padding: 9px 16px;
+
+            color: #0f172a;
+            background: var(--accent-color);
+
+            border: 0;
+            border-radius: 8px;
+
+            font-weight: 600;
+
+            transition: var(--transition);
+        }
+
+        .demo-button:hover {
+            background: var(--accent-hover);
+        }
+
+        .demo-button .mi {
+            font-size: 20px;
+        }
+
+        /* ==============================================================
+           10. FOOTER
+           ============================================================== */
+
+        .site-footer {
+            padding: 28px 0 10px;
+
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .site-footer strong {
+            color: var(--accent-color);
+        }
+
+        /* ==============================================================
+           11. RESPONSIVE
+           ============================================================== */
+
+        @media (max-width: 640px) {
+            body {
+                padding: 25px 14px;
+            }
+
+            .section {
+                padding: 20px 16px;
+            }
+
+            .icon-grid {
+                grid-template-columns: repeat(
+                    auto-fill,
+                    minmax(100px, 1fr)
+                );
+                gap: 8px;
+            }
+
+            .icon-item {
+                min-height: 110px;
+            }
+
+            .demo-card {
+                min-width: 95px;
+            }
+
+            .search-meta {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behaviour: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .icon-item:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ==========================================================
+         HEADER
+         ========================================================== -->
+
+    <header class="site-header">
+
+        <div class="site-logo">
+            <span class="mi mi-regular" aria-hidden="true">widgets</span>
+            <h1>Material Icon Set</h1>
+        </div>
+
+        <p>
+            A lightweight, CSS-based icon library built with
+            Google Material Icons static font families.
+        </p>
+
+        <span class="version">
+            MISET · Version 1.0.0 · By EphpicMan
+        </span>
+
+    </header>
+
+
+    <!-- ==========================================================
+         1. ICON EXPLORER
+         ========================================================== -->
+
+    <section class="section" id="icon-explorer">
+
+        <div class="section-header">
+            <h2>
+                <span class="section-number">01.</span>
+                Icon Explorer
+            </h2>
+
+            <p>
+                Explore available icons, search by name and copy their HTML markup.
+            </p>
+        </div>
+
+        <div class="search-container">
+
+            <div class="search-field">
+
+                <span
+                    class="mi mi-regular"
+                    aria-hidden="true"
+                >search</span>
+
+                <input
+                    type="search"
+                    id="iconSearch"
+                    placeholder="Search icons (e.g. home, settings)..."
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-label="Search icons"
+                    aria-controls="iconGrid"
+                >
+
+            </div>
+
+            <button
+                type="button"
+                class="search-clear"
+                id="clearSearch"
+                aria-label="Clear search"
+                title="Clear search"
+            >
+                <span class="mi mi-regular" aria-hidden="true">close</span>
+            </button>
+
+        </div>
+
+        <div class="search-meta">
+
+            <span id="iconCount" aria-live="polite">
+                Loading icons...
+            </span>
+
+            <span>
+                Click the copy icon to copy HTML.
+            </span>
+
+        </div>
+
+        <div
+            class="icon-grid"
+            id="iconGrid"
+            aria-label="Icon collection"
+        ></div>
+
+    </section>
+
+
+    <!-- ==========================================================
+         2. FONT FAMILIES
+         ========================================================== -->
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>
+                <span class="section-number">02.</span>
+                Font Families
+            </h2>
+
+            <p>
+                Five independent static font families.
+            </p>
+        </div>
+
+        <div class="demo-flex">
+
+            <div class="demo-card">
+                <span class="mi mi-regular" aria-hidden="true">home</span>
+                <code>mi-regular</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-outlined" aria-hidden="true">home</span>
+                <code>mi-outlined</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-round" aria-hidden="true">home</span>
+                <code>mi-round</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-sharp" aria-hidden="true">home</span>
+                <code>mi-sharp</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-two-tone" aria-hidden="true">home</span>
+                <code>mi-two-tone</code>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================================
+         3. SIZING
+         ========================================================== -->
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>
+                <span class="section-number">03.</span>
+                Icon Sizing
+            </h2>
+
+            <p>
+                Scale icons using relative font sizes.
+            </p>
+        </div>
+
+        <div class="demo-flex">
+
+            <div class="demo-card">
+                <span class="mi mi-xs" aria-hidden="true">star</span>
+                <code>mi-xs</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-sm" aria-hidden="true">star</span>
+                <code>mi-sm</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-lg" aria-hidden="true">star</span>
+                <code>mi-lg</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-xl" aria-hidden="true">star</span>
+                <code>mi-xl</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-2x" aria-hidden="true">star</span>
+                <code>mi-2x</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-3x" aria-hidden="true">star</span>
+                <code>mi-3x</code>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================================
+         4. FIXED WIDTH & ALIGNMENT
+         ========================================================== -->
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>
+                <span class="section-number">04.</span>
+                Fixed Width & Alignment
+            </h2>
+
+            <p>
+                Maintain consistent icon widths in menus and lists.
+            </p>
+        </div>
+
+        <div class="demo-row">
+
+            <div>
+                <span class="mi mi-regular mi-fw" aria-hidden="true">home</span>
+                Home
+            </div>
+
+            <div>
+                <span class="mi mi-regular mi-fw" aria-hidden="true">settings</span>
+                Settings
+            </div>
+
+            <div>
+                <span class="mi mi-regular mi-fw" aria-hidden="true">person</span>
+                Profile
+            </div>
+
+        </div>
+
+        <p class="demo-description">
+            Fixed-width icons are useful when aligning icons inside
+            navigation menus, buttons and vertical lists.
+        </p>
+
+    </section>
+
+
+    <!-- ==========================================================
+         5. ROTATION & FLIPPING
+         ========================================================== -->
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>
+                <span class="section-number">05.</span>
+                Rotation & Flipping
+            </h2>
+
+            <p>
+                Rotate and flip icons independently.
+            </p>
+        </div>
+
+        <div class="demo-flex">
+
+            <div class="demo-card">
+                <span class="mi mi-regular" aria-hidden="true">refresh</span>
+                <code>Default</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-rotate-90" aria-hidden="true">refresh</span>
+                <code>Rotate 90°</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-rotate-180" aria-hidden="true">refresh</span>
+                <code>Rotate 180°</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-rotate-270" aria-hidden="true">refresh</span>
+                <code>Rotate 270°</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-flip-horizontal" aria-hidden="true">arrow_right</span>
+                <code>Flip Horizontal</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-flip-vertical" aria-hidden="true">arrow_upward</span>
+                <code>Flip Vertical</code>
+            </div>
+
+            <div class="demo-card">
+                <span
+                    class="mi mi-regular mi-rotate-90 mi-flip-horizontal"
+                    aria-hidden="true"
+                >arrow_forward</span>
+
+                <code>Combined</code>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================================
+         6. ANIMATIONS
+         ========================================================== -->
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>
+                <span class="section-number">06.</span>
+                Animations
+            </h2>
+
+            <p>
+                Built-in animation utilities with reduced-motion support.
+            </p>
+        </div>
+
+        <div class="demo-flex">
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-spin" aria-hidden="true">sync</span>
+                <code>mi-spin</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-pulse" aria-hidden="true">settings</span>
+                <code>mi-pulse</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-bounce" aria-hidden="true">notifications</span>
+                <code>mi-bounce</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-fade" aria-hidden="true">visibility</span>
+                <code>mi-fade</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-shake" aria-hidden="true">warning</span>
+                <code>mi-shake</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-beat" aria-hidden="true">favorite</span>
+                <code>mi-beat</code>
+            </div>
+
+        </div>
+
+        <h3>Animation Speed</h3>
+
+        <div class="demo-flex">
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-spin mi-spin-slow" aria-hidden="true">sync</span>
+                <code>Slow</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-spin mi-spin-fast" aria-hidden="true">sync</span>
+                <code>Fast</code>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================================
+         7. ICON STACKING
+         ============================================================== -->
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>
+                <span class="section-number">07.</span>
+                Icon Stacking
+            </h2>
+
+            <p>
+                Combine multiple icons to create layered visual elements.
+            </p>
+        </div>
+
+        <div class="stack-demo">
+
+            <div class="stack-preview">
+
+                <span class="mi-stack" aria-hidden="true">
+
+                    <span
+                        class="mi mi-regular mi-stack-2x"
+                        style="color: rgba(56, 189, 248, 0.25);"
+                    >circle</span>
+
+                    <span
+                        class="mi mi-sharp mi-stack-1x"
+                        style="color: var(--accent-color);"
+                    >check</span>
+
+                </span>
+
+                <code>Success</code>
+
+            </div>
+
+            <div class="stack-preview">
+
+                <span class="mi-stack" aria-hidden="true">
+
+                    <span
+                        class="mi mi-regular mi-stack-2x"
+                        style="color: rgba(251, 113, 133, 0.25);"
+                    >circle</span>
+
+                    <span
+                        class="mi mi-sharp mi-stack-1x"
+                        style="color: var(--danger-color);"
+                    >close</span>
+
+                </span>
+
+                <code>Error</code>
+
+            </div>
+
+            <div class="stack-preview">
+
+                <span class="mi-stack" aria-hidden="true">
+
+                    <span
+                        class="mi mi-regular mi-stack-2x"
+                        style="color: rgba(74, 222, 128, 0.25);"
+                    >circle</span>
+
+                    <span
+                        class="mi mi-sharp mi-stack-1x"
+                        style="color: var(--success-color);"
+                    >add</span>
+
+                </span>
+
+                <code>Add</code>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================================
+         8. COLOURS
+         ========================================================== -->
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>
+                <span class="section-number">08.</span>
+                Colours
+            </h2>
+
+            <p>
+                Apply predefined colour utilities or inherit the current text colour.
+            </p>
+        </div>
+
+        <div class="demo-flex">
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-primary" aria-hidden="true">favorite</span>
+                <code>mi-primary</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-secondary" aria-hidden="true">favorite</span>
+                <code>mi-secondary</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-success" aria-hidden="true">check_circle</span>
+                <code>mi-success</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-danger" aria-hidden="true">cancel</span>
+                <code>mi-danger</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-warning" aria-hidden="true">warning</span>
+                <code>mi-warning</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-info" aria-hidden="true">info</span>
+                <code>mi-info</code>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================================
+         9. BACKGROUNDS & BORDERS
+         ========================================================== -->
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>
+                <span class="section-number">09.</span>
+                Backgrounds & Borders
+            </h2>
+
+            <p>
+                Create icon containers with background and border utilities.
+            </p>
+        </div>
+
+        <div class="demo-flex">
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-bg" aria-hidden="true">home</span>
+                <code>mi-bg</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-bg mi-bg-circle" aria-hidden="true">person</span>
+                <code>mi-bg-circle</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-bg-primary" aria-hidden="true">check</span>
+                <code>mi-bg-primary</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-bg-success" aria-hidden="true">done</span>
+                <code>mi-bg-success</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-bg-danger" aria-hidden="true">close</span>
+                <code>mi-bg-danger</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-border" aria-hidden="true">settings</span>
+                <code>mi-border</code>
+            </div>
+
+            <div class="demo-card">
+                <span class="mi mi-regular mi-border mi-border-circle" aria-hidden="true">person</span>
+                <code>mi-border-circle</code>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================================
+         10. ICON LISTS
+         ========================================================== -->
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>
+                <span class="section-number">10.</span>
+                Icon Lists
+            </h2>
+
+            <p>
+                Use icons as list markers.
+            </p>
+        </div>
+
+        <ul class="mi-ul">
+
+            <li>
+                <span class="mi mi-regular mi-success" aria-hidden="true">check_circle</span>
+                Clean and lightweight CSS architecture.
+            </li>
+
+            <li>
+                <span class="mi mi-regular mi-success" aria-hidden="true">check_circle</span>
+                Five static Material Icons font families.
+            </li>
+
+            <li>
+                <span class="mi mi-regular mi-success" aria-hidden="true">check_circle</span>
+                Flexible sizing, rotation and animations.
+            </li>
+
+            <li>
+                <span class="mi mi-regular mi-success" aria-hidden="true">check_circle</span>
+                Compatible with modern responsive layouts.
+            </li>
+
+        </ul>
+
+    </section>
+
+
+    <!-- ==========================================================
+         11. INTERACTIVE EXAMPLE
+         ========================================================== -->
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>
+                <span class="section-number">11.</span>
+                Interactive Examples
+            </h2>
+
+            <p>
+                Use MISET icons inside common interface components.
+            </p>
+        </div>
+
+        <div class="demo-flex">
+
+            <button type="button" class="demo-button">
+                <span class="mi mi-regular" aria-hidden="true">download</span>
+                Download
+            </button>
+
+            <button type="button" class="demo-button">
+                <span class="mi mi-regular" aria-hidden="true">favorite</span>
+                Favourite
+            </button>
+
+            <button type="button" class="demo-button">
+                <span class="mi mi-regular" aria-hidden="true">settings</span>
+                Settings
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================================
+         FOOTER
+         ========================================================== -->
+
+    <footer class="site-footer">
+
+        <p>
+            <strong>Material Icon Set (MISET)</strong>
+            by Sina Kuhestani · EphpicMan
+        </p>
+
+        <p>
+            Built with Google Material Icons static font families.
+        </p>
+
+    </footer>
+
+</div>
+
+
+<!-- ==============================================================
+     ICON EXPLORER JAVASCRIPT
+     ============================================================== -->
+
+<script>
+    "use strict";
+
+    /**
+     * MISET Icon Explorer
+     *
+     * This is a demonstration list, not a complete font glyph index.
+     * Add or remove icon names as required.
+     */
+
+    const iconList = [
+        "home",
+        "settings",
+        "search",
+        "menu",
+        "close",
+        "arrow_right",
+        "arrow_left",
+        "arrow_forward",
+        "arrow_back",
+        "arrow_upward",
+        "arrow_downward",
+        "person",
+        "people",
+        "notifications",
+        "shopping_cart",
+        "email",
+        "lock",
+        "cloud",
+        "delete",
+        "add",
+        "remove",
+        "edit",
+        "visibility",
+        "visibility_off",
+        "info",
+        "help",
+        "warning",
+        "error",
+        "check",
+        "check_circle",
+        "cancel",
+        "info_outline",
+        "sync",
+        "refresh",
+        "send",
+        "download",
+        "upload",
+        "favorite",
+        "star",
+        "share",
+        "more_vert",
+        "more_horiz",
+        "dashboard",
+        "calendar_today",
+        "access_time",
+        "account_circle",
+        "language",
+        "shopping_bag",
+        "payment",
+        "credit_card",
+        "home_work",
+        "work",
+        "description",
+        "folder",
+        "image",
+        "camera_alt",
+        "photo",
+        "videocam",
+        "play_arrow",
+        "pause",
+        "stop",
+        "volume_up",
+        "volume_off",
+        "wifi",
+        "bluetooth",
+        "battery_full",
+        "light_mode",
+        "dark_mode",
+        "print",
+        "code",
+        "terminal",
+        "bug_report",
+        "security",
+        "verified",
+        "rocket_launch",
+        "build",
+        "extension",
+        "widgets"
+    ];
+
+
+    /**
+     * DOM elements.
+     */
+
+    const grid = document.getElementById("iconGrid");
+    const searchInput = document.getElementById("iconSearch");
+    const clearButton = document.getElementById("clearSearch");
+    const iconCount = document.getElementById("iconCount");
+
+
+    /**
+     * Remove duplicate icon names.
+     */
+
+    const uniqueIcons = [...new Set(iconList)];
+
+
+    /**
+     * Create an icon element.
+     *
+     * @param {string} name
+     * @returns {HTMLElement}
+     */
+
+    function createIcon(name) {
+        const icon = document.createElement("span");
+
+        icon.className = "mi mi-regular";
+        icon.textContent = name;
+        icon.setAttribute("aria-hidden", "true");
+
+        return icon;
+    }
+
+
+    /**
+     * Create an icon explorer item.
+     *
+     * @param {string} name
+     * @returns {HTMLElement}
+     */
+
+    function createIconItem(name) {
+        const item = document.createElement("div");
+        const icon = createIcon(name);
+
+        const nameLabel = document.createElement("span");
+        nameLabel.className = "name";
+        nameLabel.textContent = name;
+
+        const copyButton = document.createElement("button");
+
+        copyButton.type = "button";
+        copyButton.className = "icon-copy";
+        copyButton.title = `Copy ${name} HTML`;
+        copyButton.setAttribute("aria-label", `Copy ${name} HTML`);
+
+        const copyIcon = createIcon("content_copy");
+        copyButton.appendChild(copyIcon);
+
+        copyButton.addEventListener("click", () => {
+            copyIconMarkup(name);
+        });
+
+        item.className = "icon-item";
+
+        item.append(
+            icon,
+            nameLabel,
+            copyButton
+        );
+
+        return item;
+    }
+
+
+    /**
+     * Render an empty search state.
+     */
+
+    function renderEmptyState() {
+        const emptyState = document.createElement("div");
+
+        emptyState.className = "empty-state";
+
+        const icon = createIcon("search_off");
+
+        const message = document.createElement("p");
+
+        message.textContent = "No matching icons found.";
+
+        emptyState.append(icon, message);
+
+        grid.appendChild(emptyState);
+    }
+
+
+    /**
+     * Render the icon collection.
+     *
+     * @param {string} filter
+     */
+
+    function renderIcons(filter = "") {
+        const query = filter.trim().toLowerCase();
+
+        const filteredIcons = uniqueIcons.filter((name) =>
+            name.toLowerCase().includes(query)
+        );
+
+        const fragment = document.createDocumentFragment();
+
+        grid.replaceChildren();
+
+        if (filteredIcons.length === 0) {
+            renderEmptyState();
+        } else {
+            filteredIcons.forEach((name) => {
+                fragment.appendChild(createIconItem(name));
+            });
+
+            grid.appendChild(fragment);
+        }
+
+        iconCount.textContent =
+            `${filteredIcons.length} of ${uniqueIcons.length} icons`;
+
+        clearButton.hidden = query.length === 0;
+    }
+
+
+    /**
+     * Copy icon HTML markup.
+     *
+     * @param {string} name
+     */
+
+    async function copyIconMarkup(name) {
+        const markup =
+            `<span class="mi mi-regular" aria-hidden="true">${name}</span>`;
+
+        if (!navigator.clipboard?.writeText) {
+            iconCount.textContent =
+                "Clipboard access is unavailable in this browser.";
+
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(markup);
+
+            iconCount.textContent = `Copied: ${name}`;
+
+        } catch (error) {
+            iconCount.textContent = "Unable to copy icon markup.";
+        }
+    }
+
+
+    /**
+     * Search event.
+     */
+
+    searchInput.addEventListener("input", (event) => {
+        renderIcons(event.target.value);
+    });
+
+
+    /**
+     * Clear search.
+     */
+
+    clearButton.addEventListener("click", () => {
+        searchInput.value = "";
+        searchInput.focus();
+
+        renderIcons();
+    });
+
+
+    /**
+     * Initialisation.
+     */
+
+    renderIcons();
+
+</script>
+
+</body>
+</html>
