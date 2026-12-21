@@ -77,8 +77,8 @@ assert.match(
     "Two Tone previews should use a demo-scoped inversion on dark surfaces."
 );
 assert.ok(
-    !d.result.content.includes(".mi-two-tone") || !d.result.content.includes("filter: invert(1);") || demoContent.includes("Keep this presentation fix out of the reusable library stylesheet."),
-    "The Two Tone colour correction should remain scoped to the demo."
+    !stylesheet.includes("filter: invert(1);"),
+    "Two Tone inversion must remain a demo-only presentation rule."
 );
 assert.ok(demo.includes('id="enableAnimations"'));
 assert.ok(explorer.includes('classList.toggle("mi-motion-opt-in"'));
