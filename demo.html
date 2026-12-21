@@ -10,7 +10,7 @@
         content="Material Icon Set (MISET) documentation, icon explorer and interactive CSS feature demonstrations."
     >
 
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#f8fafc">
 
     <title>Material Icon Set (MISET) | Documentation & Demo</title>
 
@@ -22,19 +22,19 @@
            ============================================================== */
 
         :root {
-            color-scheme: dark;
+            color-scheme: light;
 
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --surface-bg: #0b1220;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --surface-bg: #f1f5f9;
 
-            --text-color: #f8fafc;
-            --text-muted: #94a3b8;
+            --text-color: #0f172a;
+            --text-muted: #64748b;
 
             --accent-color: #38bdf8;
             --accent-hover: #7dd3fc;
 
-            --border-color: #334155;
+            --border-color: #e2e8f0;
 
             --success-color: #4ade80;
             --danger-color: #fb7185;
@@ -101,7 +101,7 @@
 
             border-radius: 5px;
 
-            color: #f9a8d4;
+            color: #be185d;
             background: var(--surface-bg);
 
             font-family: "SFMono-Regular", Consolas, monospace;
@@ -424,21 +424,6 @@
 
         .demo-card code {
             font-size: 0.75rem;
-        }
-
-        /*
-         * The bundled Two Tone font contains dark glyph layers that do not
-         * inherit the CSS text colour. Invert only its previews on this
-         * dark documentation page so the layers appear white and light grey.
-         * Keep this presentation fix out of the reusable library stylesheet.
-         */
-        .icon-item .mi-two-tone,
-        .icon-item .mi-duotone,
-        .detail-variant .mi-two-tone,
-        .detail-variant .mi-duotone,
-        .demo-card .mi-two-tone,
-        .demo-card .mi-duotone {
-            filter: invert(1);
         }
 
         .demo-description {
