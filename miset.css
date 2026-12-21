@@ -552,17 +552,19 @@
    16. ACCESSIBILITY
    ========================================================================== */
 
+/* .mi-motion-opt-in is reserved for explicit demo-level user opt-in. */
+
 .mi[aria-hidden="true"] {
     user-select: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .mi-spin,
-    .mi-pulse,
-    .mi-bounce,
-    .mi-fade,
-    .mi-shake,
-    .mi-beat {
+    .mi-spin:not(.mi-motion-opt-in),
+    .mi-pulse:not(.mi-motion-opt-in),
+    .mi-bounce:not(.mi-motion-opt-in),
+    .mi-fade:not(.mi-motion-opt-in),
+    .mi-shake:not(.mi-motion-opt-in),
+    .mi-beat:not(.mi-motion-opt-in) {
         animation: none !important;
     }
 }
