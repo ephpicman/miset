@@ -2,15 +2,39 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { Script } from "node:vm";
 
-const [catalogueText, stylesheet, demo, explorer] = await Promise.all([
+const [catalogueText, stylesheet, demo, explorer, packageText, readme] = await Promise.all([
     readFile(new URL("../data/icons.json", import.meta.url), "utf8"),
     readFile(new URL("../miset.css", import.meta.url), "utf8"),
     readFile(new URL("../demo.html", import.meta.url), "utf8"),
-    readFile(new URL("../assets/js/explorer.js", import.meta.url), "utf8")
+    readFile(new URL("../assets/js/explorer.js", import.meta.url), "utf8"),
+    readFile(new URL("../package.json", import.meta.url), "utf8"),
+    readFile(new URL("../README.md", import.meta.url), "utf8")
 ]);
 
 const catalogue = JSON.parse(catalogueText);
+const packageInfo = JSON.parse(packageText);
 const names = Object.keys(catalogue);
+
+assert.equal(packageInfo.version, "1.1.0", "The package version should match the current project release.");
+assert.match(stylesheet, /Version:\s*1\.1\.0/, "The stylesheet version should match the package version.");
+assert.match(demo, /MISET\s*·\s*Version\s*1\.1\.0/, "The demo version should match the package version.");
+assert.ok(!readme.includes("\\`"), "README code spans should use valid Markdown backticks.");
+
+const fontPaths = [...stylesheet.matchAll(/url\(["']?(\.\/fonts\/[^"')]+\.woff2)["']?\)/g)]
+    .map((match) => match[1])
+    .sort();
+assert.deepEqual(fontPaths, [
+    "./fonts/outlined.woff2",
+    "./fonts/regular.woff2",
+    "./fonts/round.woff2",
+    "./fonts/sharp.woff2",
+    "./fonts/twotone.woff2"
+].sort(), "The stylesheet should reference the five bundled font files.");
+
+for (const fontPath of fontPaths) {
+    const font = await readFile(new URL("../" + fontPath, import.meta.url));
+    assert.ok(font.length > 0, "Missing or empty font file: " + fontPath);
+}
 
 assert.equal(names.length, 2276, "The complete upstream catalogue should contain 2,276 entries.");
 assert.ok(names.includes("home"), "The catalogue should include common icon names.");
@@ -47,6 +71,16 @@ assert.ok(!demo.includes(".demo-card > .mi {"), "Demo CSS must not override indi
 assert.ok(demo.includes('id="enableAnimations"'));
 assert.ok(explorer.includes('classList.toggle("mi-motion-opt-in"'));
 assert.ok(!stylesheet.includes("speak: never"), "Non-standard speak declaration should not be used.");
+const cssClasses = new Set([...stylesheet.matchAll(/\.([a-z][a-z0-9_-]*)/g)].map((match) => match[1]));
+const demoIconClasses = new Set(
+    [...demo.matchAll(/class=["']([^"']+)["']/g)]
+        .flatMap((match) => match[1].split(/\s+/))
+        .filter((className) => className.startsWith("mi-"))
+);
+for (const className of demoIconClasses) {
+    assert.ok(cssClasses.has(className), "Demo references an undefined MISET class: " + className);
+}
+
 assert.ok(demo.includes('id="iconGrid"'));
 assert.ok(demo.includes('id="styleFilter"'));
 assert.ok(demo.includes('src="./assets/js/explorer.js"'));
