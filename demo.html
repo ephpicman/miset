@@ -659,6 +659,8 @@
 
         .icon-preview {
             display: flex;
+            width: 100%;
+            min-width: 0;
             min-height: 38px;
             align-items: center;
             justify-content: center;
@@ -666,11 +668,20 @@
         }
 
         .icon-preview > .mi {
+            max-width: 100%;
+            overflow: hidden;
             font-size: 32px;
+        }
+
+        .icon-preview-all {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 2px;
         }
 
         .icon-variant {
             display: inline-flex;
+            width: 100%;
             min-width: 0;
             flex-direction: column;
             align-items: center;
@@ -678,11 +689,21 @@
         }
 
         .icon-variant .mi {
+            display: block;
+            max-width: 100%;
+            overflow: hidden;
             font-size: 27px;
+            text-align: center;
         }
 
         .icon-variant-compact .mi {
-            font-size: 21px;
+            font-size: 18px;
+        }
+
+        .icon-variant-compact .variant-label {
+            width: 100%;
+            overflow-wrap: anywhere;
+            text-align: center;
         }
 
         .variant-label {
@@ -827,7 +848,7 @@
             }
 
             .icon-variant-compact .mi {
-                font-size: 18px;
+                font-size: 16px;
             }
 
             .icon-details {
