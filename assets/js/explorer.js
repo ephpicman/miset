@@ -18,7 +18,8 @@
         style: document.getElementById("styleFilter"),
         sort: document.getElementById("sortOrder"),
         loadMore: document.getElementById("loadMore"),
-        details: document.getElementById("iconDetails")
+        details: document.getElementById("iconDetails"),
+        animationToggle: document.getElementById("enableAnimations")
     };
 
     let icons = [];
@@ -286,6 +287,15 @@
             renderEmptyState("Unable to load data/icons.json. Open the demo through a local web server.");
             elements.loadMore.hidden = true;
         }
+    }
+
+    if (elements.animationToggle) {
+        elements.animationToggle.addEventListener("change", () => {
+            document.querySelectorAll("#animationDemo .mi-spin, #animationDemo .mi-pulse, #animationDemo .mi-bounce, #animationDemo .mi-fade, #animationDemo .mi-shake, #animationDemo .mi-beat")
+                .forEach((icon) => {
+                    icon.classList.toggle("mi-motion-opt-in", elements.animationToggle.checked);
+                });
+        });
     }
 
     elements.search.addEventListener("input", applyFilters);
