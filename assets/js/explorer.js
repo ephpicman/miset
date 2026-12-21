@@ -142,11 +142,23 @@
             copyButton.type = "button";
             copyButton.addEventListener("click", () => copyMarkup(name, style));
 
+            const copyClassButton = createElement("button", "detail-copy", "Copy class");
+            copyClassButton.type = "button";
+            copyClassButton.addEventListener("click", async () => {
+                try {
+                    await copyText("mi " + style.className);
+                    elements.count.textContent = "Copied CSS class for " + name + " (" + style.label + ").";
+                } catch (error) {
+                    elements.count.textContent = "Unable to copy. Check clipboard permissions.";
+                }
+            });
+
             card.append(
                 createIcon(name, style),
                 createElement("strong", "", style.label),
                 code,
-                copyButton
+                copyButton,
+                copyClassButton
             );
             variants.appendChild(card);
         });
@@ -219,7 +231,7 @@
     }
 
     function applyFilters() {
-        const query = elements.search.value.trim().toLowerCase();
+        const query = elements.search.value.trim().toLowerCase().replace(/[\s-]+/g, "_");
         const direction = elements.sort.value === "desc" ? -1 : 1;
 
         filteredIcons = icons
