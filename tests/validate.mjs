@@ -92,6 +92,7 @@ for (const className of demoIconClasses) {
 assert.ok(demo.includes(".icon-preview-all"));
 assert.ok(demo.includes("grid-template-columns: repeat(5, minmax(0, 1fr));"), "All-style previews should use five equal-width icon slots.");
 assert.ok(demo.includes(".icon-preview > .mi") && demo.includes("max-width: 100%;") && demo.includes("overflow: hidden;"), "Icon previews must constrain wide glyph or fallback text to their own slot.");
+assert.match(demo, /\.icon-preview > \.mi\s*\{[^}]*width: 1em;[^}]*flex: 0 0 1em;[^}]*text-align: center;/s, "Single-style icon glyphs should use a fixed em-sized, centred preview box.");
 assert.ok(explorer.includes('"icon-preview icon-preview-all"'), "All-style previews should receive their dedicated grid layout.");
 assert.ok(demo.includes('id="iconGrid"'));
 assert.ok(demo.includes('id="styleFilter"'));
