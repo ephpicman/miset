@@ -98,8 +98,6 @@
 
     box-sizing: border-box;
     vertical-align: middle;
-
-    speak: never;
 }
 
 
@@ -289,12 +287,13 @@
 }
 
 @keyframes mi-pulse {
-    from {
-        rotate: 0turn;
+    0%,
+    100% {
+        scale: 1;
     }
 
-    to {
-        rotate: 1turn;
+    50% {
+        scale: 1.15;
     }
 }
 
@@ -348,6 +347,14 @@
 
 .mi-spin {
     animation: mi-spin 2s linear infinite;
+}
+
+.mi-spin-reverse {
+    animation-direction: reverse;
+}
+
+.mi-animation-paused {
+    animation-play-state: paused;
 }
 
 .mi-pulse {
@@ -546,7 +553,6 @@
    ========================================================================== */
 
 .mi[aria-hidden="true"] {
-    speak: never;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -622,4 +628,16 @@
 .mi-bg-success.mi-bg-circle,
 .mi-bg-danger.mi-bg-circle {
     border-radius: 50%;
+}
+
+/* Keep icon backgrounds consistently sized across all variants. */
+.mi-bg-primary,
+.mi-bg-success,
+.mi-bg-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2em;
+    height: 2em;
+    border-radius: 0.25em;
 }
